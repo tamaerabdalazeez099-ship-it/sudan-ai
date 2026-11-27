@@ -1,0 +1,1105 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudan AI Studio — صُنع بواسطة تامر ود الدروشاب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            sudanRed: '#D21034',
+            sudanGreen: '#007229',
+            goldLux: '#F59E0B',
+            darkBg: '#070B14',
+            darkCard: '#101827',
+            darkBorder: '#1E293B',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    .royal-header {
+      background: linear-gradient(125deg, #9f0925 0%, #0f172a 48%, #005c20 100%);
+    }
+    .gold-ring {
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 14px 35px -10px rgba(0, 0, 0, 0.65);
+    }
+    @keyframes floatHero {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.03); }
+    }
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .animate-float-hero {
+      animation: floatHero 2.8s ease-in-out infinite;
+    }
+    .animate-pulse-beat {
+      animation: pulseBeat 1.4s ease-in-out infinite;
+    }
+    .filter-cinema {
+      background: radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.24), transparent 55%),
+                  linear-gradient(135deg, #111827 0%, #27190a 52%, #091a12 100%);
+    }
+    .filter-jungle {
+      background: radial-gradient(circle at 75% 25%, rgba(16, 185, 129, 0.28), transparent 55%),
+                  linear-gradient(135deg, #052e16 0%, #064e3b 50%, #111827 100%);
+    }
+    .filter-nile {
+      background: radial-gradient(circle at 30% 20%, rgba(210, 16, 52, 0.28), transparent 55%),
+                  linear-gradient(135deg, #1e1b4b 0%, #3b0d19 52%, #064e3b 100%);
+    }
+    .filter-neon {
+      background: radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.26), transparent 55%),
+                  linear-gradient(135deg, #090d16 0%, #311042 50%, #0f172a 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي الفخم -->
+  <header class="royal-header text-white border-b border-amber-400/25 sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-300/40 flex items-center justify-center shrink-0 text-2xl shadow-lg">
+          🐒
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-2xl font-black tracking-tight truncate text-amber-300">Sudan AI Studio</h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35">
+              صُنع بواسطة تامر ود الدروشاب
+            </span>
+          </div>
+          <p class="text-xs text-white/85 truncate">
+            استوديو تحويل الكلام إلى فيديو • قرود، ملابس، عربات، ركشات، شاص، ومواقف تشد الجمهور
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="toggleApiModal()"
+          class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs font-bold flex items-center gap-1.5 border border-white/20"
+        >
+          <span>🔑</span>
+          <span class="hidden sm:inline">مفتاح API</span>
+        </button>
+        <button
+          type="button"
+          onclick="toggleTheme()"
+          class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition border border-white/20"
+          aria-label="تبديل السطوع"
+        >
+          <span id="themeIcon" class="text-base">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط التنقل -->
+  <nav class="bg-slate-900/95 border-b border-slate-800 sticky top-[76px] z-20">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto">
+      <button
+        data-tab="video"
+        onclick="switchTab('video')"
+        class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow-md"
+      >
+        <span>🎬</span>
+        <span>اقلبه لي فيديو طوالي</span>
+      </button>
+      <button
+        data-tab="viral"
+        onclick="switchTab('viral')"
+        class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition flex items-center gap-2 bg-slate-800 text-slate-200 hover:bg-slate-700"
+      >
+        <span>🔥</span>
+        <span>عالم القرود والعربات والمواقف</span>
+      </button>
+      <button
+        data-tab="chat"
+        onclick="switchTab('chat')"
+        class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition flex items-center gap-2 bg-slate-800 text-slate-200 hover:bg-slate-700"
+      >
+        <span>💬</span>
+        <span>المحادثة والأفكار</span>
+      </button>
+      <button
+        data-tab="image"
+        onclick="switchTab('image')"
+        class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition flex items-center gap-2 bg-slate-800 text-slate-200 hover:bg-slate-700"
+      >
+        <span>🎨</span>
+        <span>استوديو الصور</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- بانر التنبيهات -->
+  <div id="toastBanner" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3">
+    <div id="toastContent" class="p-3.5 rounded-2xl border text-xs sm:text-sm font-bold flex items-center justify-between gap-3">
+      <span id="toastMessage"></span>
+      <button type="button" onclick="hideToast()" class="text-xs opacity-75 hover:opacity-100 px-2 py-1">✕</button>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- المساحة الرئيسية -->
+    <section class="lg:col-span-8 space-y-5">
+
+      <!-- 1. قسم اقلبه لي فيديو طوالي -->
+      <div id="panel-video" class="tool-panel bg-slate-900 border border-amber-400/25 rounded-3xl p-4 sm:p-6 gold-ring space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
+          <div>
+            <h2 class="text-base sm:text-xl font-black text-amber-300">اكتب الكلام واقلبه لي فيديو طوالي 🎬</h2>
+            <p class="text-xs text-slate-400">اختر الشخصية، الملابس، العربة أو الموقف، والفلتر والأغنية/الإيقاع ثم شغّل الفيديو فوراً</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            وضع العرض الفخم
+          </span>
+        </div>
+
+        <!-- خيارات سريعة للعناصر الجاهزة -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-amber-300 mb-1.5">🐒 الشخصية / المشهد</label>
+            <select id="characterSelect" onchange="applyPresetFromSelectors()" class="w-full rounded-2xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-amber-400">
+              <option value="🐒🦌" data-label="قرد يتكلم مع غزال">قرد يتكلم مع غزال (🐒🦌)</option>
+              <option value="🐒🔥" data-label="قرد مشاغب يقلب الموقف">قرد مشاغب يقلب الموقف (🐒🔥)</option>
+              <option value="💃🕺" data-label="مواقف وحكايات نساوين">مواقف وحكايات نساوين (💃🕺)</option>
+              <option value="😂🎭" data-label="مشاكل يومية تشد الناس">مشاكل يومية تشد الناس (😂🎭)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-emerald-300 mb-1.5">👗 الملابس والأزياء</label>
+            <select id="outfitSelect" onchange="applyPresetFromSelectors()" class="w-full rounded-2xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-emerald-400">
+              <option value="جلابية سودانية وعمة ومركوب" data-label="ملابس سودانية فخمة">ملابس سودانية (جلابية، عمة، توب)</option>
+              <option value="ملابس مصرية شعبية وعصرية" data-label="ملابس مصرية">ملابس مصرية (جلابية، كاجوال، قاهري)</option>
+              <option value="ثوب وشماغ وعقال سعودي" data-label="ملابس سعودية">ملابس سعودية (ثوب، شماغ، بشت)</option>
+              <option value="أزياء متنوعة ومودرن" data-label="جميع أنواع الملابس">أزياء متنوعة وعصرية</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-rose-300 mb-1.5">🚗 العربات والمركبات</label>
+            <select id="vehicleSelect" onchange="applyPresetFromSelectors()" class="w-full rounded-2xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-rose-400">
+              <option value="لاندكروزر شاص" data-label="شاص">شاص (لاندكروزر شاص 🛻)</option>
+              <option value="ركشة" data-label="ركشة">ركشة (🛺)</option>
+              <option value="بكاسي" data-label="بكاسي">بكاسي (🚚)</option>
+              <option value="تكتك" data-label="تكتك">تكتك (🛵)</option>
+              <option value="مواتر وعجلات وعربات" data-label="مواتر وعجلات وعربات">مواتر وعجلات وعربات (🏍️🚲)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- الفلاتر والأغاني/الإيقاعات -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-300 mb-1.5">✨ فلتر الفيديو البصري</label>
+            <select id="videoFilterSelect" onchange="updateVideoStageStyle()" class="w-full rounded-2xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-amber-400">
+              <option value="filter-cinema">فلتر سينمائي ذهبي فخم</option>
+              <option value="filter-jungle">فلتر الغابة والطبيعة الخضراء</option>
+              <option value="filter-nile">فلتر النيل والألوان السودانية</option>
+              <option value="filter-neon">فلتر نيون سهرة وتيك توك</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-300 mb-1.5">🎵 أغنية / إيقاع صوتي مدمج</label>
+            <select id="musicMoodSelect" class="w-full rounded-2xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-amber-400">
+              <option value="none">بدون إيقاع (قراءة النص فقط)</option>
+              <option value="hype">إيقاع حماس تيك توك سريع</option>
+              <option value="drama">إيقاع مشكلات ومواقف درامية</option>
+              <option value="chill">نغمة هادئة وحكايات ليلية</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- خانة كتابة الكلام -->
+        <div>
+          <label class="block text-xs font-extrabold text-amber-300 mb-1.5">اكتب الكلام هنا (كل سطر أو جملة بتكون لقطة في الفيديو):</label>
+          <textarea
+            id="videoScriptInput"
+            rows="4"
+            placeholder="مثال: القرد راكب شاص وبيقول للغزال: شفت الركشة والتكتك والمواتر كيف زحمة؟ والنساوين في الحلة عاملين ضجة عشان المشكلة الجديدة!"
+            class="w-full rounded-2xl bg-slate-950 border border-slate-700 p-4 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-400 resize-y"
+          >القرد 🐒 لابس جلابية سودانية وشماغ وراكب شاص 🛻، قال للغزال 🦌: شوف الركشة والتكتك والمواتر والعجلات في الشارع!
+الغزال رد عليه: المشكلة الحقيقية ما في العربات، المشكلة في حكايات النساوين والمواقف البتقلب التفاعل في ثواني!
+القرد ضحك وقال: لو الكلام عجب الناس، المتابعين بيجوا طوالي!</textarea>
+        </div>
+
+        <!-- أزرار التشغيل والتحكم -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="turnTextIntoVideoNow()"
+            class="flex-1 min-w-[200px] py-3.5 px-5 rounded-2xl bg-gradient-to-l from-amber-500 via-amber-400 to-yellow-300 hover:brightness-105 active:scale-[0.99] text-slate-950 font-black text-sm shadow-lg transition"
+          >
+            اقلبه لي فيديو طوالي 🎬⚡
+          </button>
+
+          <button
+            id="toggleVideoPlayBtn"
+            type="button"
+            onclick="toggleVideoPlay()"
+            class="py-3.5 px-4 rounded-2xl bg-sudanGreen hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition"
+          >
+            ⏸ إيقاف / تشغيل
+          </button>
+
+          <button
+            id="voiceToggleBtn"
+            type="button"
+            onclick="toggleSpeechVoice()"
+            class="py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-extrabold text-xs sm:text-sm transition"
+          >
+            🔊 الصوت شغال
+          </button>
+
+          <button
+            type="button"
+            onclick="prepareStudioTikTokPack()"
+            class="py-3.5 px-4 rounded-2xl bg-sudanRed hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm transition"
+          >
+            📲 تجهيز للاستوديو وتيك توك
+          </button>
+        </div>
+
+        <!-- صندوق تجهيز الاستوديو والنشر في تيك توك -->
+        <div id="tiktokStudioBox" class="hidden rounded-2xl bg-slate-950 border border-amber-400/30 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-black text-amber-300">حزمة الاستوديو والنشر السريع في تيك توك</h3>
+            <button
+              type="button"
+              onclick="copyTikTokPack()"
+              class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-black hover:brightness-105 transition"
+            >
+              نسخ الحزمة 📋
+            </button>
+          </div>
+          <pre id="tiktokPackText" class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed font-sans bg-slate-900/90 p-3 rounded-xl border border-slate-800"></pre>
+        </div>
+
+        <!-- شاشة الفيديو المباشرة -->
+        <div id="videoPlayerStage" class="filter-cinema rounded-3xl border border-amber-400/35 p-5 sm:p-7 min-h-[290px] flex flex-col justify-between relative overflow-hidden shadow-2xl transition-all duration-300">
+          <div class="flex items-center justify-between gap-2 text-xs font-extrabold z-10">
+            <span id="stageTagOutfit" class="px-3 py-1 rounded-full bg-black/45 text-amber-200 border border-white/15">
+              ملابس سودانية فخمة
+            </span>
+            <span id="stageTagVehicle" class="px-3 py-1 rounded-full bg-black/45 text-emerald-200 border border-white/15">
+              شاص
+            </span>
+          </div>
+
+          <div class="my-5 text-center z-10 space-y-3">
+            <div id="stageEmojiHero" class="text-5xl sm:text-6xl animate-float-hero select-none">🐒🦌</div>
+            <div id="stageSceneBadge" class="inline-block px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400/20 text-amber-300 border border-amber-300/30">
+              لقطة 1 من 3
+            </div>
+            <p id="stageCaptionText" class="text-base sm:text-2xl font-black text-white leading-relaxed max-w-2xl mx-auto drop-shadow">
+              اضغط «اقلبه لي فيديو طوالي» لبدء تشغيل الفيديو فوراً.
+            </p>
+          </div>
+
+          <div class="z-10 space-y-2.5">
+            <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+              <div id="videoProgressBar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-rose-500 w-1/3 transition-all duration-500"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-white/80 font-bold">
+              <button type="button" onclick="prevVideoFrame()" class="px-3 py-1.5 rounded-xl bg-black/45 hover:bg-black/65 transition">
+                ← اللقطة السابقة
+              </button>
+              <span id="videoFooterStatus">صُنع بواسطة تامر ود الدروشاب</span>
+              <button type="button" onclick="nextVideoFrame()" class="px-3 py-1.5 rounded-xl bg-black/45 hover:bg-black/65 transition">
+                اللقطة التالية →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. قسم عالم القرود والعربات والمواقف الجاهزة -->
+      <div id="panel-viral" class="tool-panel hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 space-y-5">
+        <div>
+          <h2 class="text-base sm:text-xl font-black text-amber-300">قوالب جاهزة تجلب الجمهور والمتابعين 🔥</h2>
+          <p class="text-xs text-slate-400">اضغط على أي قالب لينقله مباشرة إلى مشغل الفيديو ويحوّله لفيديو فوري</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <button type="button" onclick="loadViralPreset('monkey-gazelle')" class="text-right p-4 rounded-2xl bg-slate-950 hover:bg-slate-800/90 border border-amber-400/25 transition space-y-1.5">
+            <div class="text-sm font-black text-amber-300">🐒🦌 حوار القرد والغزال على الشاص</div>
+            <p class="text-xs text-slate-300 leading-relaxed">قرد بجلابية وعمة وغزال يتكلمون عن الزحمة، الركشات، والمواتر بأسلوب يشد المشاهد.</p>
+          </button>
+
+          <button type="button" onclick="loadViralPreset('street-rides')" class="text-right p-4 rounded-2xl bg-slate-950 hover:bg-slate-800/90 border border-emerald-400/25 transition space-y-1.5">
+            <div class="text-sm font-black text-emerald-300">🛻🛺 سباق الركشات والبكاسي والتكاتك والعجلات</div>
+            <p class="text-xs text-slate-300 leading-relaxed">مواقف سريعة بين الشاص، البكاسي، الركشات، التكاتك، المواتر، والعجلات.</p>
+          </button>
+
+          <button type="button" onclick="loadViralPreset('drama-problems')" class="text-right p-4 rounded-2xl bg-slate-950 hover:bg-slate-800/90 border border-rose-400/25 transition space-y-1.5">
+            <div class="text-sm font-black text-rose-300">🎭 مشاكل يومية وحكايات بتولّع التعليقات</div>
+            <p class="text-xs text-slate-300 leading-relaxed">قوالب مشاكل اجتماعية ومواقف تثير النقاش والآراء في التعليقات.</p>
+          </button>
+
+          <button type="button" onclick="loadViralPreset('fashion-arab')" class="text-right p-4 rounded-2xl bg-slate-950 hover:bg-slate-800/90 border border-purple-400/25 transition space-y-1.5">
+            <div class="text-sm font-black text-purple-300">👗🇸🇦🇪🇬🇸🇩 جولة الملابس السودانية والمصرية والسعودية</div>
+            <p class="text-xs text-slate-300 leading-relaxed">مقارنة خفيفة وممتعة بين الأزياء والملابس والقفشات التي تجذب المتابعة.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. قسم المحادثة والأفكار -->
+      <div id="panel-chat" class="tool-panel hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-amber-300">مساعد الأفكار والكتابة السريعة 💬</h2>
+            <p class="text-xs text-slate-400">اكتب فكرة واطلب نصوص وحوارات لتقلبها فيديو فوراً</p>
+          </div>
+          <button type="button" onclick="clearChat()" class="text-xs px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 font-bold">
+            مسح المحادثة
+          </button>
+        </div>
+
+        <div id="chatMessages" class="space-y-3 max-h-[360px] overflow-y-auto">
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-sm leading-relaxed">
+            <div class="font-extrabold text-amber-300 text-xs mb-1">Sudan AI</div>
+            أهلاً بك يا تامر! اكتب أي فكرة للقرد، الملابس، العربات، أو المشاكل وأنا أساعدك تصيغها كنص جاهز للتحويل إلى فيديو.
+          </div>
+        </div>
+
+        <form onsubmit="handleChatSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="chatInput"
+            type="text"
+            placeholder="مثال: اكتب لي 4 جمل مضحكة عن قرد راكب ركشة..."
+            class="flex-1 rounded-2xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+          <button type="submit" class="px-6 py-3 rounded-2xl bg-sudanGreen hover:bg-emerald-700 text-white font-extrabold text-sm transition">
+            إرسال ↑
+          </button>
+        </form>
+      </div>
+
+      <!-- 4. قسم استوديو الصور -->
+      <div id="panel-image" class="tool-panel hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-amber-300">استوديو توليد الصور 🎨</h2>
+          <p class="text-xs text-slate-400">توليد صور عبر Gemini Image عند ربط مفتاح API</p>
+        </div>
+
+        <textarea
+          id="imagePromptInput"
+          rows="3"
+          placeholder="صف المشهد... مثال: قرد يرتدي جلابية سودانية بيضاء وعمة بجانب لاندكروزر شاص"
+          class="w-full rounded-2xl bg-slate-950 border border-slate-700 p-4 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+        ></textarea>
+
+        <button
+          id="generateImageBtn"
+          type="button"
+          onclick="handleImageGeneration()"
+          class="w-full py-3.5 rounded-2xl bg-sudanRed hover:bg-rose-700 text-white font-black text-sm transition"
+        >
+          توليد الصورة ✨
+        </button>
+
+        <div id="imageResultBox" class="rounded-2xl bg-slate-950 border border-dashed border-slate-700 p-5 flex flex-col items-center justify-center min-h-[220px] text-center">
+          <div id="imagePlaceholder" class="text-xs sm:text-sm text-slate-400">
+            اكتب وصف الصورة واضغط «توليد الصورة» لعرضها هنا.
+          </div>
+          <div id="imageLoading" class="hidden py-6 space-y-2">
+            <div class="w-9 h-9 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p class="text-xs font-bold text-amber-300 animate-pulse-beat">جاري إنشاء الصورة...</p>
+          </div>
+          <img id="generatedImage" alt="صورة مولدة" class="hidden max-h-[380px] w-auto max-w-full rounded-2xl object-contain" />
+        </div>
+      </div>
+
+    </section>
+
+    <!-- العمود الجانبي الفخم -->
+    <aside class="lg:col-span-4 space-y-5">
+      <div class="bg-slate-900 border border-amber-400/25 rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-black text-sm sm:text-base text-amber-300">بطاقة المنصة</h3>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300">
+            جاهز للعرض
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          صُمم <strong class="text-white">Sudan AI Studio</strong> بواسطة <strong class="text-amber-300">تامر ود الدروشاب</strong> لتحويل كلامك وقوالب القرود والملابس والعربات والمواقف إلى عرض فيديو سريع وفخم في المتصفح.
+        </p>
+
+        <div class="space-y-2 text-xs">
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-950 border border-slate-800">
+            <span class="text-slate-400">المصمم والمنشئ</span>
+            <span class="font-extrabold text-amber-300">تامر ود الدروشاب</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-950 border border-slate-800">
+            <span class="text-slate-400">وضع التشغيل</span>
+            <span id="connectionModeLabel" class="font-extrabold text-emerald-300">فوري في المتصفح</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-3">
+        <h3 class="font-black text-sm text-amber-300">اختصارات سريعة للكلام</h3>
+        <div class="space-y-2 text-xs">
+          <button type="button" onclick="quickAppendLine('القرود في الشجرة يراقبون الشاص والركشة والتكتك!')" class="w-full text-right p-3 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-slate-800 font-bold text-slate-200 transition">
+            ➕ إضافة سطر: قرود تراقب الشاص والركشة والتكتك
+          </button>
+          <button type="button" onclick="quickAppendLine('ما بين الجلابية السودانية واللبس المصري والسعودي الحكاية تحلو!')" class="w-full text-right p-3 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-slate-800 font-bold text-slate-200 transition">
+            ➕ إضافة سطر: ملابس سودانية ومصرية وسعودية
+          </button>
+          <button type="button" onclick="quickAppendLine('أكبر مشكلة بتجيب المتابعين هي القصة الحقيقية والقفشة القوية!')" class="w-full text-right p-3 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-slate-800 font-bold text-slate-200 transition">
+            ➕ إضافة سطر: سر المشاكل والمتابعين
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- التذييل -->
+  <footer class="border-t border-slate-800 bg-slate-900 py-4 px-4 text-center text-xs font-extrabold text-amber-300">
+    Sudan AI Studio — صُنع بواسطة تامر ود الدروشاب 🐒✨
+  </footer>
+
+  <!-- نافذة إعداد مفتاح API -->
+  <div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-black text-base text-amber-300">إعداد مفتاح Gemini API</h3>
+        <button type="button" onclick="toggleApiModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        يُحفظ في متصفحك محلياً فقط لتشغيل ميزات الذكاء الاصطناعي المباشرة عند الحاجة.
+      </p>
+      <input
+        id="apiKeyInput"
+        type="password"
+        placeholder="الصق مفتاح Gemini API هنا..."
+        class="w-full rounded-2xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+      />
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="clearSavedApiKey()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold">
+          حذف المفتاح
+        </button>
+        <button type="button" onclick="saveApiKey()" class="px-5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">
+          حفظ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_API = 'sudan_ai_gemini_key_v1';
+    const STORAGE_KEY_THEME = 'sudan_ai_theme_v1';
+
+    const state = {
+      activeTab: 'video',
+      frames: [],
+      frameIndex: 0,
+      isPlaying: true,
+      speechEnabled: true,
+      timerId: null,
+      beatTimerId: null,
+      audioCtx: null,
+      chatHistory: [],
+      isBusy: false,
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadSavedApiKeyToInput();
+      updateConnectionModeLabel();
+      applyPresetFromSelectors();
+      updateVideoStageStyle();
+      turnTextIntoVideoNow(false);
+    });
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_THEME);
+        const isDark = saved ? saved === 'dark' : true;
+        applyTheme(isDark);
+      } catch (e) {
+        applyTheme(true);
+      }
+    }
+
+    function applyTheme(isDark) {
+      const root = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (isDark) {
+        root.classList.add('dark');
+        if (icon) icon.textContent = '☀️';
+      } else {
+        root.classList.remove('dark');
+        if (icon) icon.textContent = '🌙';
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      applyTheme(!document.documentElement.classList.contains('dark'));
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.className = active
+          ? 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow-md'
+          : 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition flex items-center gap-2 bg-slate-800 text-slate-200 hover:bg-slate-700';
+      });
+      document.querySelectorAll('.tool-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+      });
+      const target = document.getElementById(`panel-${tabName}`);
+      if (target) target.classList.remove('hidden');
+    }
+
+    function getApiKey() {
+      try {
+        return localStorage.getItem(STORAGE_KEY_API) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function loadSavedApiKeyToInput() {
+      const el = document.getElementById('apiKeyInput');
+      if (el) el.value = getApiKey();
+    }
+
+    function updateConnectionModeLabel() {
+      const el = document.getElementById('connectionModeLabel');
+      if (!el) return;
+      el.textContent = getApiKey() ? 'مفتاح API محفوظ' : 'فوري في المتصفح';
+    }
+
+    function toggleApiModal() {
+      const modal = document.getElementById('apiModal');
+      if (!modal) return;
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) loadSavedApiKeyToInput();
+    }
+
+    function saveApiKey() {
+      const val = (document.getElementById('apiKeyInput')?.value || '').trim();
+      try {
+        if (val) localStorage.setItem(STORAGE_KEY_API, val);
+        else localStorage.removeItem(STORAGE_KEY_API);
+        showToast(val ? 'تم حفظ مفتاح API.' : 'تم تفريغ المفتاح.', 'success');
+      } catch (e) {
+        showToast('تعذر حفظ المفتاح.', 'error');
+      }
+      updateConnectionModeLabel();
+      toggleApiModal();
+    }
+
+    function clearSavedApiKey() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_API);
+      } catch (e) {}
+      loadSavedApiKeyToInput();
+      updateConnectionModeLabel();
+      showToast('تم حذف المفتاح.', 'info');
+      toggleApiModal();
+    }
+
+    function showToast(msg, type = 'info') {
+      const banner = document.getElementById('toastBanner');
+      const content = document.getElementById('toastContent');
+      const textEl = document.getElementById('toastMessage');
+      if (!banner || !content || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
+      if (type === 'error') {
+        content.className = 'p-3.5 rounded-2xl border text-xs sm:text-sm font-bold flex items-center justify-between gap-3 bg-rose-500/15 border-rose-500/40 text-rose-200';
+      } else if (type === 'success') {
+        content.className = 'p-3.5 rounded-2xl border text-xs sm:text-sm font-bold flex items-center justify-between gap-3 bg-emerald-500/15 border-emerald-500/40 text-emerald-200';
+      } else {
+        content.className = 'p-3.5 rounded-2xl border text-xs sm:text-sm font-bold flex items-center justify-between gap-3 bg-amber-500/15 border-amber-500/40 text-amber-200';
+      }
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toastBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function applyPresetFromSelectors() {
+      const charSel = document.getElementById('characterSelect');
+      const outfitSel = document.getElementById('outfitSelect');
+      const vehicleSel = document.getElementById('vehicleSelect');
+
+      const heroEmoji = charSel?.value || '🐒🦌';
+      const outfitLabel = outfitSel?.selectedOptions?.[0]?.getAttribute('data-label') || 'ملابس سودانية فخمة';
+      const vehicleLabel = vehicleSel?.selectedOptions?.[0]?.getAttribute('data-label') || 'شاص';
+
+      const heroEl = document.getElementById('stageEmojiHero');
+      const outfitBadge = document.getElementById('stageTagOutfit');
+      const vehicleBadge = document.getElementById('stageTagVehicle');
+
+      if (heroEl) heroEl.textContent = heroEmoji;
+      if (outfitBadge) outfitBadge.textContent = outfitLabel;
+      if (vehicleBadge) vehicleBadge.textContent = vehicleLabel;
+    }
+
+    function updateVideoStageStyle() {
+      const stage = document.getElementById('videoPlayerStage');
+      const filterVal = document.getElementById('videoFilterSelect')?.value || 'filter-cinema';
+      if (!stage) return;
+      stage.classList.remove('filter-cinema', 'filter-jungle', 'filter-nile', 'filter-neon');
+      stage.classList.add(filterVal);
+    }
+
+    function parseScriptLines(raw) {
+      const lines = String(raw || '')
+        .split(/\n+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (lines.length > 0) return lines;
+      return ['أهلاً بكم في Sudan AI Studio — صُنع بواسطة تامر ود الدروشاب'];
+    }
+
+    function turnTextIntoVideoNow(shouldAnnounce = true) {
+      const input = document.getElementById('videoScriptInput');
+      const raw = (input?.value || '').trim();
+      if (!raw) {
+        showToast('اكتب الكلام أولاً عشان أقلبه ليك فيديو طوالي.', 'info');
+        return;
+      }
+
+      applyPresetFromSelectors();
+      updateVideoStageStyle();
+
+      state.frames = parseScriptLines(raw);
+      state.frameIndex = 0;
+      state.isPlaying = true;
+      updatePlayButtonLabel();
+      renderVideoFrame(true);
+      startVideoLoop();
+      startBeatSoundIfEnabled();
+
+      if (shouldAnnounce) {
+        showToast('تم تحويل الكلام إلى فيديو وتشغيله فوراً!', 'success');
+      }
+    }
+
+    function renderVideoFrame(speakNow = false) {
+      if (!state.frames.length) return;
+      const idx = ((state.frameIndex % state.frames.length) + state.frames.length) % state.frames.length;
+      state.frameIndex = idx;
+      const line = state.frames[idx];
+
+      const badge = document.getElementById('stageSceneBadge');
+      const caption = document.getElementById('stageCaptionText');
+      const bar = document.getElementById('videoProgressBar');
+
+      if (badge) badge.textContent = `لقطة ${idx + 1} من ${state.frames.length}`;
+      if (caption) caption.textContent = line;
+      if (bar) {
+        const pct = Math.round(((idx + 1) / state.frames.length) * 100);
+        bar.style.width = `${pct}%`;
+      }
+
+      if (speakNow && state.speechEnabled) {
+        speakLine(line);
+      }
+    }
+
+    function speakLine(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ar-SA';
+        utter.rate = 1.02;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function startVideoLoop() {
+      clearVideoLoop();
+      if (!state.isPlaying || state.frames.length <= 1) return;
+      state.timerId = setInterval(() => {
+        if (!state.isPlaying) return;
+        state.frameIndex = (state.frameIndex + 1) % state.frames.length;
+        renderVideoFrame(true);
+      }, 3600);
+    }
+
+    function clearVideoLoop() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function stopBeatSound() {
+      if (state.beatTimerId) {
+        clearInterval(state.beatTimerId);
+        state.beatTimerId = null;
+      }
+    }
+
+    function startBeatSoundIfEnabled() {
+      stopBeatSound();
+      const mood = document.getElementById('musicMoodSelect')?.value || 'none';
+      if (mood === 'none' || !state.speechEnabled) return;
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      try {
+        if (!state.audioCtx) state.audioCtx = new AudioContextClass();
+        if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+
+        const intervalMs = mood === 'hype' ? 420 : mood === 'drama' ? 620 : 850;
+        const baseFreq = mood === 'hype' ? 140 : mood === 'drama' ? 98 : 120;
+
+        state.beatTimerId = setInterval(() => {
+          if (!state.isPlaying || !state.speechEnabled || !state.audioCtx) return;
+          try {
+            const now = state.audioCtx.currentTime;
+            const osc = state.audioCtx.createOscillator();
+            const gain = state.audioCtx.createGain();
+            osc.type = mood === 'hype' ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(baseFreq, now);
+            osc.frequency.exponentialRampToValueAtTime(48, now + 0.14);
+
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+            osc.connect(gain);
+            gain.connect(state.audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.16);
+          } catch (e) {}
+        }, intervalMs);
+      } catch (e) {}
+    }
+
+    function toggleVideoPlay() {
+      state.isPlaying = !state.isPlaying;
+      updatePlayButtonLabel();
+      if (state.isPlaying) {
+        renderVideoFrame(true);
+        startVideoLoop();
+        startBeatSoundIfEnabled();
+      } else {
+        clearVideoLoop();
+        stopBeatSound();
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    function updatePlayButtonLabel() {
+      const btn = document.getElementById('toggleVideoPlayBtn');
+      if (!btn) return;
+      btn.textContent = state.isPlaying ? '⏸ إيقاف مؤقت' : '▶ استئناف الفيديو';
+    }
+
+    function toggleSpeechVoice() {
+      state.speechEnabled = !state.speechEnabled;
+      const btn = document.getElementById('voiceToggleBtn');
+      if (btn) {
+        btn.textContent = state.speechEnabled ? '🔊 الصوت شغال' : '🔇 الصوت مكتوم';
+      }
+      if (!state.speechEnabled) {
+        stopBeatSound();
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (e) {}
+      } else {
+        startBeatSoundIfEnabled();
+        if (state.frames[state.frameIndex]) speakLine(state.frames[state.frameIndex]);
+      }
+    }
+
+    function nextVideoFrame() {
+      if (!state.frames.length) return;
+      state.frameIndex = (state.frameIndex + 1) % state.frames.length;
+      renderVideoFrame(true);
+      startVideoLoop();
+    }
+
+    function prevVideoFrame() {
+      if (!state.frames.length) return;
+      state.frameIndex = (state.frameIndex - 1 + state.frames.length) % state.frames.length;
+      renderVideoFrame(true);
+      startVideoLoop();
+    }
+
+    function buildTikTokPackString() {
+      const lines = parseScriptLines(document.getElementById('videoScriptInput')?.value || '');
+      const outfit = document.getElementById('outfitSelect')?.selectedOptions?.[0]?.getAttribute('data-label') || 'أزياء متنوعة';
+      const vehicle = document.getElementById('vehicleSelect')?.selectedOptions?.[0]?.getAttribute('data-label') || 'مركبات';
+      const formattedScenes = lines.map((l, i) => `لقطة ${i + 1}: ${l}`).join('\n');
+
+      return (
+        `🎬 فيديو من Sudan AI Studio — صُنع بواسطة تامر ود الدروشاب\n` +
+        `👗 الأزياء: ${outfit} | 🚗 المركبة: ${vehicle}\n\n` +
+        `📝 نص المشاهد:\n${formattedScenes}\n\n` +
+        `#تيك_توك #السودان #تامر_ود_الدروشاب #قصص_ومواقف #ترند #محتوى\n\n` +
+        `📲 طريقة الحفظ والنشر:\n` +
+        `1. شغّل الفيديو في الشاشة أعلاه وسجّل الشاشة من الجوال.\n` +
+        `2. احفظ المقطع في الاستوديو وارفعُه مباشرة على تيك توك.`
+      );
+    }
+
+    function prepareStudioTikTokPack() {
+      const box = document.getElementById('tiktokStudioBox');
+      const pre = document.getElementById('tiktokPackText');
+      if (!box || !pre) return;
+      pre.textContent = buildTikTokPackString();
+      box.classList.remove('hidden');
+      showToast('تم تجهيز حزمة الاستوديو والنشر في تيك توك!', 'success');
+    }
+
+    async function copyTikTokPack() {
+      const text = document.getElementById('tiktokPackText')?.textContent || buildTikTokPackString();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast('تم نسخ نص الفيديو والهاشتاقات بنجاح!', 'success');
+          return;
+        }
+      } catch (e) {}
+
+      try {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+        showToast('تم نسخ نص الفيديو والهاشتاقات!', 'success');
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي، يمكنك تحديد النص ونسخه يدوياً.', 'info');
+      }
+    }
+
+    function quickAppendLine(line) {
+      switchTab('video');
+      const input = document.getElementById('videoScriptInput');
+      if (!input) return;
+      const current = input.value.trim();
+      input.value = current ? `${current}\n${line}` : line;
+      turnTextIntoVideoNow(true);
+    }
+
+    function loadViralPreset(presetKey) {
+      switchTab('video');
+      const input = document.getElementById('videoScriptInput');
+      const charSel = document.getElementById('characterSelect');
+      const outfitSel = document.getElementById('outfitSelect');
+      const vehicleSel = document.getElementById('vehicleSelect');
+      const filterSel = document.getElementById('videoFilterSelect');
+
+      let scriptText = '';
+      if (presetKey === 'monkey-gazelle') {
+        if (charSel) charSel.value = '🐒🦌';
+        if (outfitSel) outfitSel.value = 'جلابية سودانية وعمة ومركوب';
+        if (vehicleSel) vehicleSel.value = 'لاندكروزر شاص';
+        if (filterSel) filterSel.value = 'filter-cinema';
+        scriptText =
+          'القرد 🐒 لابس جلابية سودانية وعمة وقاعد في الشاص 🛻 يعاين للغزال 🦌!\n' +
+          'الغزال يقول ليهو: الركشات والمواتر والتكاتك والعجلات عاملين زحمة عجيبة الليلة!\n' +
+          'القرد يرد عليهو: خليك جاهز، الجاي أخطر والجمهور متابع كل حركة!';
+      } else if (presetKey === 'street-rides') {
+        if (charSel) charSel.value = '🐒🔥';
+        if (outfitSel) outfitSel.value = 'أزياء متنوعة ومودرن';
+        if (vehicleSel) vehicleSel.value = 'ركشة';
+        if (filterSel) filterSel.value = 'filter-nile';
+        scriptText =
+          'الركشة 🛺 طالعة والبكاسي 🚚 وراها والتكتك 🛵 يلف من الجنب!\n' +
+          'والمواتر 🏍️ والعجلات 🚲 ماشين في النص والشاص 🛻 جاي من بعيد!\n' +
+          'قصة سريعة بتشد أي زول يفتح الفيديو من أول ثانية!';
+      } else if (presetKey === 'drama-problems') {
+        if (charSel) charSel.value = '😂🎭';
+        if (outfitSel) outfitSel.value = 'ملابس مصرية شعبية وعصرية';
+        if (vehicleSel) vehicleSel.value = 'تكتك';
+        if (filterSel) filterSel.value = 'filter-neon';
+        scriptText =
+          'المشكلة بدأت في لمح البصر وحكايات الناس والنساوين ملت الشارع بالكلام!\n' +
+          'كل زول عندو رأي وكل زول عايز يحكي قصتو من زاويتو!\n' +
+          'اكتب رأيك في التعليقات: مع مين بتتفق في المشكلة دي؟';
+      } else {
+        if (charSel) charSel.value = '💃🕺';
+        if (outfitSel) outfitSel.value = 'ثوب وشماغ وعقال سعودي';
+        if (vehicleSel) vehicleSel.value = 'لاندكروزر شاص';
+        if (filterSel) filterSel.value = 'filter-jungle';
+        scriptText =
+          'من الزي السوداني الأصيل للذوق المصري واللبس السعودي الفخم!\n' +
+          'كل بلد وليها هيبتها وجمالها وقصتها الخاصة!\n' +
+          'شارك الفيديو مع أصحابك وشوف أكتر ستايل يعجبهم!';
+      }
+
+      if (input) input.value = scriptText;
+      turnTextIntoVideoNow(true);
+    }
+
+    function appendChatBubble(sender, text, isUser = false) {
+      const box = document.getElementById('chatMessages');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'p-3.5 rounded-2xl bg-amber-500 text-slate-950 text-sm font-bold mr-auto max-w-[88%] whitespace-pre-line'
+        : 'p-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-slate-200 text-sm leading-relaxed max-w-[92%] whitespace-pre-line';
+      div.innerHTML = `<div class="text-xs font-extrabold mb-1 opacity-80">${escapeHtml(sender)}</div>${escapeHtml(text)}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function clearChat() {
+      state.chatHistory = [];
+      const box = document.getElementById('chatMessages');
+      if (box) {
+        box.innerHTML = `<div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-sm">تم مسح المحادثة. اكتب فكرتك الجديدة.</div>`;
+      }
+    }
+
+    async function handleChatSubmit(event) {
+      event.preventDefault();
+      if (state.isBusy) return;
+      const input = document.getElementById('chatInput');
+      const promptText = (input?.value || '').trim();
+      if (!promptText) return;
+      input.value = '';
+      appendChatBubble('أنت', promptText, true);
+
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        const draft =
+          `فكرة سريعة لفيديو حول (${promptText}):\n` +
+          `• اللقطة 1: القرد يبدأ الكلام بلهجة جذابة.\n` +
+          `• اللقطة 2: ظهور العربة أو الموقف مع تعليق يشد الانتباه.\n` +
+          `• اللقطة 3: سؤال تفاعلي للجمهور لزيادة المتابعين.`;
+        appendChatBubble('Sudan AI (مسودة فورية)', draft, false);
+        return;
+      }
+
+      state.isBusy = true;
+      state.chatHistory.push({ role: 'user', parts: [{ text: promptText }] });
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: state.chatHistory }),
+          }
+        );
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'لم يصل رد واضح.';
+        state.chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+        appendChatBubble('Sudan AI', reply, false);
+      } catch (err) {
+        appendChatBubble('Sudan AI', `تعذر الاتصال الآن (${err.message}).`, false);
+      } finally {
+        state.isBusy = false;
+      }
+    }
+
+    async function handleImageGeneration() {
+      if (state.isBusy) return;
+      const prompt = (document.getElementById('imagePromptInput')?.value || '').trim();
+      if (!prompt) {
+        showToast('اكتب وصف الصورة أولاً.', 'info');
+        return;
+      }
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        showToast('أضف مفتاح Gemini API من زر 🔑 لتوليد الصور.', 'info');
+        return;
+      }
+
+      const placeholder = document.getElementById('imagePlaceholder');
+      const loading = document.getElementById('imageLoading');
+      const imgEl = document.getElementById('generatedImage');
+      state.isBusy = true;
+      if (placeholder) placeholder.classList.add('hidden');
+      if (imgEl) imgEl.classList.add('hidden');
+      if (loading) loading.classList.remove('hidden');
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              generationConfig: { responseModalities: ['IMAGE'] },
+            }),
+          }
+        );
+        const data = await res.json();
+        const part = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+        if (!part?.inlineData?.data) throw new Error('لم يتم إرجاع صورة');
+        if (imgEl) {
+          imgEl.src = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
+          imgEl.classList.remove('hidden');
+        }
+        showToast('تم توليد الصورة بنجاح!', 'success');
+      } catch (err) {
+        if (placeholder) placeholder.classList.remove('hidden');
+        showToast(`تعذر توليد الصورة: ${err.message}`, 'error');
+      } finally {
+        if (loading) loading.classList.add('hidden');
+        state.isBusy = false;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
+```
